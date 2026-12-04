@@ -36,7 +36,7 @@ void deleteList(ListNode*& head) {
 }
 
 /*
-Approach: Iterative Pointer Manipulation / Stack
+Approach: Stack
 TC: O(max(m,n)), m and n are sizes of lists
 SC: O(max(m,n)), m and n are sizes of lists
 */
