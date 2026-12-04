@@ -40,15 +40,9 @@ int main() {
     Solution obj;
     vector<int> num={2,2,20};
     vector<vector<vector<int>>> tests={
-        {
-            {1,0}
-        },
-        {
-            {1,0},{0,1}
-        },
-        {
-            {0,10},{3,18},{5,5},{6,11},{11,14},{13,1},{15,1},{17,4}
-        }
+        {{1,0}},
+        {{1,0},{0,1}},
+        {{0,10},{3,18},{5,5},{6,11},{11,14},{13,1},{15,1},{17,4}}
     };
     for(int i=0;i<num.size();i++) cout<<(obj.canFinish(num[i],tests[i])?"true":"false")<<'\n';
     return 0;
