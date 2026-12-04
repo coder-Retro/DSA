@@ -25,7 +25,7 @@ By working through this section, you should be able to:
 
 ```text
 LeetCode/
-├── 1.Easy/       (142 problems)
+├── 1.Easy/       (143 problems)
 ├── 2.Medium/     (107 problems)
 ├── 3.Hard/       (10 problems)
 └── README.md
@@ -54,7 +54,7 @@ public:
 
 | Difficulty | Problems | Approach + TC/SC |
 | :--------: | :------: | :--------------: |
-|  🟢 Easy   |   142    |   ✅ Complete    |
+|  🟢 Easy   |   143    |   ✅ Complete    |
 | 🟡 Medium  |   107    |   ✅ Complete    |
 |  🔴 Hard   |    10    |   ✅ Complete    |
 
