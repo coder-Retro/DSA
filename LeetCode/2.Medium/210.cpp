@@ -29,10 +29,8 @@ public:
             }
         }
         // Peel Graph and Count covered courses
-        int covered=0;
         while(!q.empty()) {
             int course=q.front();
-            covered++;
             q.pop();
             for(int next:graph[course]) {
                 if(--in_deg[next]==0) {
@@ -41,8 +39,7 @@ public:
                 }
             }
         }
-        if(covered==numCourses) return ans;
-        return {};
+        return (ans.size()==numCourses?ans:vector<int>{});
     }
 };
 
