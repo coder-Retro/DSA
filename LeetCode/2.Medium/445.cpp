@@ -64,7 +64,9 @@ int main() {
     ListNode* l1=makeList({7,2,4,3});
     ListNode* l2=makeList({5,6,4});
     ListNode* sum=obj.addTwoNumbers(l1,l2);
-    printList(sum);
+    cout<<"List A : "; printList(l1);
+    cout<<"List B : "; printList(l2);
+    cout<<"Output : "; printList(sum);
     deleteList(l1);
     deleteList(l2);
     deleteList(sum);
