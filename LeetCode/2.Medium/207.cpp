@@ -14,7 +14,7 @@ public:
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
         vector<vector<int>> graph(numCourses);
         vector<int> in_deg(numCourses,0);
-        // Make Graph and Count Indegrees
+        // Make Directed Graph and Count Indegrees
         for(const auto& e:prerequisites) {
             graph[e[1]].push_back(e[0]);
             in_deg[e[0]]++;
