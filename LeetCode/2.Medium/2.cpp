@@ -21,7 +21,7 @@ ListNode* makeList(initializer_list<int> lis) {
 }
 void printList(ListNode* head) {
     while(head) {
-        cout<<head->val<<" ";
+        cout<<head->val<<"->";
         head=head->next;
     }
     cout<<"NULL\n";
