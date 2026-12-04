@@ -28,7 +28,7 @@ public:
                 ans.push_back(i);
             }
         }
-        // Peel Graph and Count covered courses
+        // Peel Graph and Accumulate Order
         while(!q.empty()) {
             int course=q.front();
             q.pop();
