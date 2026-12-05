@@ -15,33 +15,31 @@ SC: O(w), w is the width of tree
 */
 
 class Solution {
+    // Make Undirected Graph from Tree
     unordered_map<int,vector<int>> undirectedGraph(TreeNode* root) {
         unordered_map<int,vector<int>> graph;
-        queue<TreeNode*> q; q.push(root);
+        queue<TreeNode*> q;q.push(root);
         while(!q.empty()) {
             TreeNode* node=q.front(); q.pop();
-            if(node->left) {
-                graph[node->val].push_back(node->left->val);
-                graph[node->left->val].push_back(node->val); 
-                q.push(node->left);
-            }
-            if(node->right) {
-                graph[node->val].push_back(node->right->val);
-                graph[node->right->val].push_back(node->val); 
-                q.push(node->right);
+            for(TreeNode* child:{node->left,node->right}) {
+                if(!child) continue;
+                graph[node->val].push_back(child->val);
+                graph[child->val].push_back(node->val);
+                q.push(child);
             }
         }
         return graph;
     }
+    // Perform BFS from Source
     int bfs(unordered_map<int,vector<int>>& graph,int source) {
         queue<int> q;
         q.push(source);
         unordered_set<int> visited;
         visited.insert(source);
-        int level=-1;
+        int minutes=-1;
         while(!q.empty()) {
             int size=q.size();
-            level++;
+            minutes++;
             for(int i=0;i<size;i++) {
                 int node=q.front();
                 q.pop();
@@ -53,7 +51,7 @@ class Solution {
                 }
             }
         }
-        return level;
+        return minutes;
     }
 public:
     int amountOfTime(TreeNode* root, int start) {
