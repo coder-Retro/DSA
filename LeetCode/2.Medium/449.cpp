@@ -101,5 +101,7 @@ int main() {
     cout<<"Deserialized Tree: "; printTree(deserialized);
     deleteTree(root);
     deleteTree(deserialized);
+    delete ser;
+    delete des;
     return 0;
 }
