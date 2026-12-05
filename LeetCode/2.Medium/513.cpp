@@ -13,9 +13,9 @@ struct TreeNode {
 };
 
 /*
-Approach: Recursion / BFS
+Approach: Queue / BFS
 TC: O(n)
-SC: O(n)
+SC: O(w), w is the width of tree
 */
 
 class Solution {
