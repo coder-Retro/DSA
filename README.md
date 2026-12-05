@@ -34,7 +34,7 @@ DSA
 
 ## 📚 Algorithms
 
-Contains implementations of classical algorithms including searching, sorting, mathematical and optimization techniques, and graph algorithms (BFS, DFS and Dijkstra's shortest path).
+Contains implementations of classical algorithms including searching, sorting, mathematical and optimization techniques, and graph algorithms (BFS, DFS, Dijkstra's shortest path and Kahn's topological sort).
 
 ---
 

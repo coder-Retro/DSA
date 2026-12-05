@@ -98,13 +98,14 @@ Topics include:
 
 ## 🕸️ Graph Algorithms
 
-Algorithms that traverse a network of connected nodes to explore it, find a path, enumerate every route, or find the cheapest route.
+Algorithms that traverse a network of connected nodes to explore it, find a path, enumerate every route, find the cheapest route, or order tasks that depend on each other.
 
 Topics include:
 
 - Breadth First Search (Path Existence in a Graph)
 - Depth First Search (All Paths in a Maze, Backtracking)
 - Dijkstra's Algorithm (Shortest Path in a Weighted Graph)
+- Kahn's Algorithm (Topological Sort of a Directed Graph)
 
 ---
 
@@ -182,9 +183,12 @@ Depth First Search
       │
       ▼
 Dijkstra's Algorithm
+      │
+      ▼
+Kahn's Algorithm
 ```
 
-This sequence progresses from beginner-friendly concepts to more advanced divide-and-conquer, heap-based and non-comparison sorting, optimization, graph traversal, and weighted shortest path techniques.
+This sequence progresses from beginner-friendly concepts to more advanced divide-and-conquer, heap-based and non-comparison sorting, optimization, graph traversal, weighted shortest path, and dependency ordering techniques.
 
 ---
 
