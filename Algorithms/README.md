@@ -89,7 +89,7 @@ Algorithms that solve mathematical or optimization problems efficiently.
 Topics include:
 
 - BoyerMoore Voting Algorithm (Majority Element)
-- Brian Kernighan's Alogrithm (Set Bit Check)
+- Brian Kernighan's Algorithm (Set Bit Check)
 - Dutch National Flag Algorithm (Three Element O(n) sort)
 - Euclidean Algorithm (GCD)
 - Kadane's Algorithm (Maximum Subarray Sum)

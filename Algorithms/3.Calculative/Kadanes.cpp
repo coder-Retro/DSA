@@ -5,7 +5,7 @@ using namespace std;
 
 /*
 Use Case:
-Kadene's algorithm is used to find the max
+Kadane's algorithm is used to find the max
 Sub array sum in an array. It works by the
 successive addition until sum falls below
 0, then it resets sum to 0. It compares the

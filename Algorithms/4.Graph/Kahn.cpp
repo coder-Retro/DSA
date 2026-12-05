@@ -84,7 +84,7 @@ int main() {
     // Calling Topological Sort
     vector<int> order=obj.topologicalSort(n,graph);
     cout<<"[";
-    for(int node=0;node<order.size();node++) {
+    for(int node=0;node<(int)order.size();node++) {
         cout<<order[node]; // [4,5,0,2,3,1]
         if(node<order.size()-1) cout<<",";
     }
