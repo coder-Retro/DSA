@@ -27,7 +27,7 @@ By working through this section, you should be able to:
 LeetCode/
 ├── 1.Easy/       (147 problems)
 ├── 2.Medium/     (109 problems)
-├── 3.Hard/       (10 problems)
+├── 3.Hard/       (11 problems)
 └── README.md
 ```
 
@@ -56,7 +56,7 @@ public:
 | :--------: | :------: | :--------------: |
 |  🟢 Easy   |   147    |   ✅ Complete    |
 | 🟡 Medium  |   109    |   ✅ Complete    |
-|  🔴 Hard   |    10    |   ✅ Complete    |
+|  🔴 Hard   |    11    |   ✅ Complete    |
 
 The goal is 100% documentation coverage across all three tiers — not just working solutions, but solutions that explain _what they cost_.
 
