@@ -13,30 +13,24 @@ struct TreeNode {
 };
 
 /*
-Approach: BFS / Queue
+Approach: DFS / Recursion / Reverse InOrder Traversal
 TC: O(n)
-SC: O(w), w is the width of tree
+SC: O(h), h is the height of tree
 */
 
 class Solution {
+    int total;
+    void dfs(TreeNode* node) {
+        if(!node) return;
+        dfs(node->right);
+        total+=node->val;
+        node->val=total;
+        dfs(node->left);
+    }
 public:
-    vector<int> largestValues(TreeNode* root) {
-        if(!root) return {};
-        vector<int> vals;
-        queue<TreeNode*> q;
-        q.push(root);
-        while(!q.empty()) {
-            int size=q.size();
-            long largest=LONG_MIN;
-            for(int i=0;i<size;i++) {
-                TreeNode* node=q.front();
-                q.pop();
-                if(node->val>largest) largest=node->val;
-                if(node->left) q.push(node->left);
-                if(node->right) q.push(node->right);
-            }
-            vals.push_back(largest);
-        }
-        return vals;
+    TreeNode* convertBST(TreeNode* root) {
+        total=0;
+        dfs(root);
+        return root;
     }
 };
