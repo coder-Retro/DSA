@@ -74,11 +74,6 @@ public:
     ~MyLinkedList() { while(head) deleteAtIndex(0); }
 };
 
-/*
-["MyLinkedList", "addAtHead", "addAtTail", "addAtIndex", "get", "deleteAtIndex", "get"]
-[[], [1], [3], [1, 2], [1], [1], [1]]
-*/
-
 int main() {
     MyLinkedList* obj = new MyLinkedList();
     obj->addAtHead(1);
