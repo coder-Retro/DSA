@@ -29,6 +29,6 @@ public:
         int curr=height(root->left)+height(root->right);
         int L=diameterOfBinaryTree(root->left);
         int R=diameterOfBinaryTree(root->right);
-        return L>R?max(L,curr):max(R,curr);
+        return max(curr,max(L,R));
     }
 };
