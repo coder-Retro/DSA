@@ -4,17 +4,17 @@ using namespace std;
 
 /*
 Constructor:
-Approach: None
+Approach: Trie / Allocate root node
 TC: O(1)
 SC: O(1)
 
 addWord:
-Approach: Pointer Traversal
+Approach: Trie / Pointer Traversal
 TC: O(l), l is the length of word
-SC: O(1)
+SC: O(l), l is the length of word
 
 searchWord:
-Approach: DFS / Recursion
+Approach: Trie / DFS / Recursion
 TC: O(26ᵏ * l), k and l are the number of '.' and the length of word
 SC: O(d), d is the depth of recursion stack
 */
