@@ -519,6 +519,8 @@ These exercises naturally extend the concepts introduced in this chapter.
 
 ⬅️ **AVL Tree** — Another structure built from linked nodes, but with a strict hierarchy.
 
+➡️ **Trie** — A rooted tree where each node's children are indexed by character, used to store and search strings by prefix.
+
 ➡️ **Weighted / Directed Graph** — The natural next step after this chapter.
 
 🏠 Back to: **Data Structure Implementations**
