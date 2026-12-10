@@ -54,14 +54,14 @@ public:
 };
 
 int main() {
-    WordDictionary* obj = new WordDictionary();
+    WordDictionary* obj=new WordDictionary();
     obj->addWord("bad");
     obj->addWord("dad");
     obj->addWord("mad");
-    cout << (obj->search("pad")?"true":"false") << '\n';  // false
-    cout << (obj->search("bad")?"true":"false") << '\n';  // true
-    cout << (obj->search(".ad")?"true":"false") << '\n';  // true
-    cout << (obj->search("b..")?"true":"false") << '\n';  // true
+    cout<<(obj->search("pad")?"true":"false")<<'\n';  // false
+    cout<<(obj->search("bad")?"true":"false")<<'\n';  // true
+    cout<<(obj->search(".ad")?"true":"false")<<'\n';  // true
+    cout<<(obj->search("b..")?"true":"false")<<'\n';  // true
     delete obj;
     return 0;
 }

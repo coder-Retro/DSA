@@ -62,14 +62,13 @@ public:
 };
 
 int main() {
-    Trie* obj = new Trie();
+    Trie* obj=new Trie();
     obj->insert("apple");
-    cout << boolalpha;
-    cout << obj->search("apple") << endl;      // true
-    cout << obj->search("app") << endl;        // false
-    cout << obj->startsWith("app") << endl;    // true
+    cout<<(obj->search("apple")?"true":"false")<<'\n';      // true
+    cout<<(obj->search("app")?"true":"false")<<'\n';        // false
+    cout<<(obj->startsWith("app")?"true":"false")<<'\n';    // true
     obj->insert("app");
-    cout << obj->search("app") << endl;        // true
+    cout<<(obj->search("app")?"true":"false")<<'\n';        // true
     delete obj;
     return 0;
 }
