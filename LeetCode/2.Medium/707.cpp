@@ -1,6 +1,43 @@
 #include<iostream>
 using namespace std;
 
+/*
+Constructor:
+Appraoch: Data Member Initializations
+TC: O(1)
+SC: O(1)
+
+get:
+Approach: Pointer Traversal
+TC: O(n)
+SC: O(1)
+
+addAtHead:
+Approach: Pointer Manipulation / Memory Allocation
+TC: O(1)
+SC: O(1)
+
+addAtTail:
+Approach: Pointer Manipulation / Memory Allocation
+TC: O(1)
+SC: O(1)
+
+addAtIndex:
+Approach: Pointer Traversal / Pointer Manipulation / Memory Allocation
+TC: O(n)
+SC: O(1)
+
+deleteAtIndex:
+Approach: Pointer Traversal / Pointer Manipulation / Memory Deallocation
+TC: O(n)
+SC: O(1)
+
+Destructor:
+Approach: Head Deletion / List Clearing
+TC: O(n)
+SC: O(1)
+*/
+
 class MyLinkedList {
     struct Node {
         int val;
