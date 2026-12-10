@@ -48,6 +48,7 @@ Data_Structures/
 ├── 7.Heap/
 ├── 8.HashMap/
 ├── 9.Graph/
+├── 10.Trie/
 └── README.md
 ```
 
@@ -80,6 +81,7 @@ Other specialized choices include:
 - **Hash Map** → Extremely fast key-based lookup.
 - **Linked List** → Frequent insertions and deletions.
 - **Graph** → Modeling connections between items, such as networks and maps.
+- **Trie** → Fast prefix-based lookup of strings.
 
 ---
 
@@ -157,6 +159,25 @@ Common applications:
 - Maps and navigation
 - Computer networks
 - Dependency resolution
+
+---
+
+## 🔤 Tries
+
+Store strings character by character along the branches of a tree, so words that start the same way share the same path. Instead of comparing whole words, a lookup follows one branch per character, so its cost depends only on the length of the word, not on how many words are stored. The implementation here is case-insensitive, uses an array of 26 children per node (one for each letter), and rejects any word that contains a non-letter.
+
+Best for:
+
+- Prefix queries ("which words start with `app`?")
+- Fast word lookup that does not depend on the number of stored words
+- Storing many words that share common beginnings
+
+Common applications:
+
+- Autocomplete and search suggestions
+- Spell checkers and dictionaries
+- Word games (Boggle, Scrabble solvers)
+- IP routing (longest prefix match)
 
 ---
 

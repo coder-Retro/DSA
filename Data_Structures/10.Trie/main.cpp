@@ -1,6 +1,6 @@
 #include <iostream>
 #include "trie.h"
-using std::cout;
+using namespace std;
 
 int main() {
     Trie t;

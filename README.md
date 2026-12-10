@@ -51,6 +51,7 @@ Implementation and practice of fundamental data structures including:
 - Heap
 - Hash Map
 - Graph
+- Trie
 
 ---
 
