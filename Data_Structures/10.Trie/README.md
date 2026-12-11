@@ -343,30 +343,44 @@ Because the copy operations are user-declared, the compiler does not generate mo
 `main.cpp` calls every method and prints each result as `true` or `false`.
 
 ```cpp
-Trie t;
-cout<<"insert(\"Apple\"): "<<(t.insert("Apple")?"true":"false")<<'\n';
-cout<<"search(\"apple\"): "<<(t.search("apple")?"true":"false")<<'\n';
-cout<<"search(\"APPLE\"): "<<(t.search("APPLE")?"true":"false")<<'\n';
-cout<<"search(\"app\"): "<<(t.search("app")?"true":"false")<<'\n';
-cout<<"startsWith(\"App\"): "<<(t.startsWith("App")?"true":"false")<<'\n';
-```
-
-Output of the full program:
-
-```text
-insert("Apple"): true
-search("apple"): true
-search("APPLE"): true
-search("app"): false
-startsWith("App"): true
-startsWith("b"): false
-startsWith(""): true
-insert("app"): true
-search("app"): true
-insert("don't"): false
-insert("abc123"): false
-search("abc123"): false
-startsWith("a-b"): false
+int main() {
+    Trie t;
+    int ch;
+    string word;
+    while(true) {
+        cout<<"Select Option:\n";
+        cout<<"1. Insert Word\n";
+        cout<<"2. Search Word\n";
+        cout<<"3. Starts With\n";
+        cout<<"4. Exit\n";
+        cout<<"Your Choice: ";
+        cin>>ch;
+        switch(ch) {
+            case 1:
+                cout<<"Enter Word: "; cin>>word;
+                cout<<word<<" inserted: "<<(t.insert(word)?"true":"false")<<'\n';
+                break;
+            case 2:
+                cout<<"Enter Word: "; cin>>word;
+                cout<<word<<" exists: "<<(t.search(word)?"true":"false")<<'\n';
+                break;
+            case 3:
+                cout<<"Enter Prefix: "; cin>>word;
+                cout<<word<<" exists: "<<(t.startsWith(word)?"true":"false")<<'\n';
+                break;
+            case 4:
+                cout<<"Exiting ...";
+                return 0;
+            default:
+                cout<<"Invalid Choice!\n";
+        }
+        cout<<"Press Any Key To Continue ...";
+        cin.ignore();
+        cin.get();
+        system("clear");
+    }
+    return 0;
+}
 ```
 
 Things to notice:
