@@ -1,27 +1,26 @@
 #include<iostream>
 #include<vector>
 #include<string>
-#include<algorithm>
 using namespace std;
 
 /*
-Approach: Sorting / String Matching
-TC: O(m * n log n), m = average length of strings
-SC: O(m + log n), m = average length of strings
+Approach: Vertical Scanning
+TC: O(s), s is total characters across all strings
+SC: O(1)
 */
 
 class Solution {
 public:
     string longestCommonPrefix(vector<string>& strs) {
-        string ans="";
-        sort(strs.begin(),strs.end());
-        const string& s1=strs[0];
-        const string& s2=strs.back();
-        int minLen=min(s1.size(),s2.size());
-        for(int i=0;i<minLen;i++)
-            if(s1[i]==s2[i]) ans+=s1[i];
-            else             break;
-        return ans;
+        if(strs.empty()) return "";
+        for(int i=0;i<strs[0].size();i++) {
+            char curr=strs[0][i];
+            for(int j=1;j<strs.size();j++) {
+                if(i==strs[j].size()||curr!=strs[j][i])
+                    return strs[0].substr(0,i);
+            }
+        }
+        return strs[0];
     }
 };
 
