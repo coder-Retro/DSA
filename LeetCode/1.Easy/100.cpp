@@ -15,7 +15,7 @@ struct TreeNode {
 /*
 Approach: BFS / Queue
 TC: O(min(m,n)), m and n are number of node in p and q
-SC: O(min(a,b)), m and n are widths of p and q
+SC: O(min(m,n)), m and n are number of node in p and q
 */
 
 class Solution {
