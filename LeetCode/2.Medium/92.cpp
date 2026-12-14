@@ -41,31 +41,25 @@ SC: O(1)
 */
 
 class Solution {
-public:
-    ListNode* reverseBetween(ListNode* head,int left,int right) {
-        if(!head || !head->next) return head;
-        if(left==right) return head;
-        // Setting Dummy Node
-        ListNode dummy(0);
-        dummy.next=head;
-        ListNode* l=&dummy;
-        // Finding left-1 Node
-        for(int i=1;i<left;i++) l=l->next;
-        // Setting Three Pointer Walk
-        ListNode* prev=nullptr;
-        ListNode* curr=l->next;
-        ListNode* next=curr->next;
-        // Reversing Range
-        for(int i=0;i<right-left;i++) {
+    void revList(ListNode* before,ListNode* after) {
+        ListNode* prev=after;
+        ListNode* curr=before->next;
+        while(curr!=after) {
+            ListNode* next=curr->next;
             curr->next=prev;
             prev=curr;
             curr=next;
-            next=next->next;
         }
-        // Connecting Final Gaps
-        curr->next=prev;
-        l->next->next=next;
-        l->next=curr;
+        before->next=prev;
+    }
+public:
+    ListNode* reverseBetween(ListNode* head, int left, int right) {
+        ListNode dummy(0,head);
+        ListNode* before=&dummy;
+        ListNode* after=&dummy;
+        for(int i=0;i<left-1;i++) before=before->next;
+        for(int i=0;i<=right;i++) after=after->next;
+        revList(before,after);
         return dummy.next;
     }
 };
