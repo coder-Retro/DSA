@@ -1,3 +1,7 @@
+#include<queue>
+#include<utility>
+using namespace std;
+
 // Helper Definition & Functions
 struct TreeNode {
     int val;
@@ -9,20 +13,24 @@ struct TreeNode {
 };
 
 /*
-Approach: Recursion / DFS
+Approach: BFS / Queue
 TC: O(n)
-SC: O(h), h = height of tree
+SC: O(w), w is the width of tree
 */
 
 class Solution {
-    bool isMirror(TreeNode* left,TreeNode* right) {
-        if(!left && !right) return true;
-        if(!left || !right) return false;
-        if(left->val != right->val) return false;
-        return isMirror(left->left,right->right)&&isMirror(left->right,right->left);
-    }
 public:
     bool isSymmetric(TreeNode* root) {
-        return isMirror(root->left,root->right);
+        if(!root) return true;
+        queue<pair<TreeNode*,TreeNode*>> q;
+        q.push({root->left,root->right});
+        while(!q.empty()) {
+            auto [a,b] = q.front(); q.pop();
+            if (!a && !b) continue;
+            if (!a || !b || a->val != b->val) return false;
+            q.push({a->left,b->right});
+            q.push({a->right,b->left});
+        }
+        return true;
     }
 };
