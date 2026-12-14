@@ -1,4 +1,5 @@
 #include<queue>
+#include<utility>
 using namespace std;
 
 // Helper Definition & Functions
@@ -13,26 +14,22 @@ struct TreeNode {
 
 /*
 Approach: BFS / Queue
-TC: O(n)
-SC: O(w), w = width of the tree
+TC: O(min(m,n)), m and n are number of node in p and q
+SC: O(min(a,b)), m and n are widths of p and q
 */
 
 class Solution {
 public:
     bool isSameTree(TreeNode* p, TreeNode* q) {
-        if(!p && !q) return true;
-        if(!p || !q) return false;
-        queue<TreeNode*> q1; q1.push(p);
-        queue<TreeNode*> q2; q2.push(q);
-        while(!q1.empty()) {
-            TreeNode* n1=q1.front(); q1.pop();
-            TreeNode* n2=q2.front(); q2.pop();
-            if(n1->val!=n2->val) return false;
-            if((!n1->left) ^ (!n2->left))   return false;
-            if((!n1->right) ^ (!n2->right)) return false;
-            if(n1->left)  { q1.push(n1->left);  q2.push(n2->left);  }
-            if(n1->right) { q1.push(n1->right); q2.push(n2->right); }
+        queue<pair<TreeNode*,TreeNode*>> qu;
+        qu.push({p,q});
+        while(!qu.empty()) {
+            auto [pN,qN] = qu.front(); qu.pop();
+            if (!pN && !qN) continue;
+            if (!pN || !qN || pN->val != qN->val) return false;
+            qu.push({pN->left,qN->left});
+            qu.push({pN->right,qN->right});
         }
-        return q1.empty() && q2.empty();
+        return true;
     }
 };
