@@ -73,7 +73,7 @@ public:
             pq.pop();
             if(d>dists[u]) continue;
             for(auto [v,w]:graph[u]) {
-                if(dists[v]>dists[u]+w) {
+                if(dists[u]+w<dists[v]) {
                     dists[v]=dists[u]+w;
                     pq.push({dists[v],v});
                 }
