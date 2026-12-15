@@ -8,6 +8,7 @@ This chapter introduces the **general binary tree**: its structure, terminology,
 
 - **Binary Search Tree (BST)**, which adds an ordering property for fast searching.
 - **AVL Tree**, a BST that rebalances itself with rotations so its height always stays logarithmic.
+- **Fenwick Tree (Binary Indexed Tree)** has no nodes or pointers and no ordering rule. It hides a tree of partial sums inside a single array, using bit arithmetic on the indices to answer prefix-sum queries and point updates in O(log n).
 
 ---
 
@@ -20,6 +21,7 @@ Before studying these implementations, you should understand:
 - Dynamic Memory Allocation (`new` / `delete`)
 - Recursion
 - Linked Lists
+- Binary numbers and bitwise operators (for the Fenwick Tree)
 
 ---
 
@@ -36,6 +38,8 @@ After completing this chapter, you should be able to:
 - Explain how a BST uses ordering to speed up search.
 - Explain why an unbalanced BST degrades to O(n).
 - Understand how an AVL tree uses balance factors and rotations to stay balanced.
+- Understand how a Fenwick tree stores partial sums in an array and navigates it with the lowest set bit (`i & -i`).
+- Answer prefix-sum and range-sum queries with point updates in O(log n) using a Fenwick tree.
 
 ---
 
@@ -51,6 +55,10 @@ After completing this chapter, you should be able to:
 │   ├── main.cpp
 │   ├── README.md
 │   └── tree.h
+├── FenwickTree/
+│   ├── main.cpp
+│   ├── README.md
+│   └── tree.h
 └── README.md
 ```
 
@@ -58,6 +66,7 @@ After completing this chapter, you should be able to:
 | ------ | -------- |
 | `BST/` | Binary Search Tree implementation and tests |
 | `AVL/` | Self-balancing AVL Tree implementation and tests |
+| `FenwickTree/` | Fenwick Tree (Binary Indexed Tree) implementation and tests |
 
 ---
 
@@ -263,6 +272,46 @@ Because the height is guaranteed to be at most about 1.44 × log₂(n), every op
 
 ---
 
+## Fenwick Tree (Binary Indexed Tree)
+
+A Fenwick tree is a tree that lives inside an array. It solves a different problem from the BST and AVL tree: instead of searching for values, it keeps **partial sums** so that both point updates and prefix-sum queries run in O(log n).
+
+Slot `i` (numbered from 1) stores the sum of a chunk of the original array that ends at position `i` and has length `i & -i`, the value of the lowest set bit of `i`:
+
+```text
+i   binary   chunk length   arr[i] covers
+1   0001     1              position 1
+2   0010     2              positions 1-2
+3   0011     1              position 3
+4   0100     4              positions 1-4
+5   0101     1              position 5
+6   0110     2              positions 5-6
+7   0111     1              position 7
+8   1000     8              positions 1-8
+```
+
+There are no pointers. The tree is implicit: the parent of slot `i` is `i + (i & -i)`.
+
+```text
+            8
+         /  |  \
+        4   6   7
+       / \  |
+      2   3 5
+      |
+      1
+```
+
+- A **query** uses `arr[i]`, removes the lowest set bit (`i -= i & -i`), and repeats until `i` is 0. For example, `query(5)` adds `arr[5]` and `arr[4]`.
+- An **update** changes `arr[i]`, adds the lowest set bit (`i += i & -i`), and repeats until `i` passes `n`. This walks up the tree above, so an update at position 1 touches slots `1 → 2 → 4 → 8`.
+- A **range sum** is `query(r) - query(l - 1)`.
+
+This relies on the operation being invertible (subtraction undoes addition), so it works for sums and XOR but not for range minimum or maximum.
+
+➡️ See [`FenwickTree/`](FenwickTree/) for the implementation.
+
+---
+
 # ⚡ Complexity Analysis
 
 ### General Binary Tree
@@ -290,6 +339,18 @@ The trade-off: an AVL tree does a little extra work on every insert and delete (
 
 An insert needs **at most one** rotation (single or double). A delete may trigger rotations at **several** ancestors on the way back up, which is still O(log n) in total.
 
+### Fenwick Tree
+
+| Operation                | Time       |
+| ------------------------ | :--------: |
+| Build (n point updates)  | O(n log n) |
+| Point update (`add`)     | O(log n)   |
+| Prefix sum (`query`)     | O(log n)   |
+| Range sum (`range`)      | O(log n)   |
+| Space                    | O(n)       |
+
+A Fenwick tree sits between a plain array (O(1) update, O(n) range sum) and a prefix-sum array (O(n) update, O(1) range sum), giving O(log n) for both.
+
 ---
 
 # 🌍 Real-World Applications
@@ -310,6 +371,13 @@ Balanced search trees such as AVL trees are used in:
 - In-memory indexes and databases
 - Scheduling and event queues that need sorted order with fast updates
 - Any workload where worst-case lookup time matters
+
+Fenwick trees are used in:
+
+- Cumulative frequency tables (the original use, in data compression)
+- Leaderboards and rank counting
+- Counting inversions in an array
+- Range-sum queries with updates in competitive programming and analytics
 
 ---
 
@@ -333,6 +401,15 @@ When implementing an AVL tree specifically, watch for:
 - **Shallow copies.** Copying the root pointer instead of rebuilding the tree causes a double free.
 - **Duplicates.** Decide how duplicates are handled and keep `size()` consistent.
 
+When implementing a Fenwick tree specifically, watch for:
+
+- **0-based indexing.** The tree is 1-indexed. `add(0, x)` never terminates, because `0 & -0` is 0.
+- **Wrong array size.** The array needs `n + 1` slots, since slot 0 is unused.
+- **Off-by-one in the build loop.** Stopping one slot early silently drops the last element.
+- **Wrong direction.** Updates go up (`+=`), queries go down (`-=`).
+- **Confusing `add` with assign.** The second argument is a delta. To assign, add `newVal - oldVal`.
+- **Overflow.** Store sums in `long long`.
+
 Always test:
 
 - Empty trees
@@ -343,6 +420,7 @@ Always test:
 - All four AVL rotation cases (insert `3,2,1`, `3,1,2`, `1,2,3`, `1,3,2`)
 - Sorted insertion of many values (an AVL tree's height should stay near log₂ n)
 - Random inserts and deletes, validating the tree after every operation
+- Fenwick prefix and range sums compared against a brute-force sum after every update
 
 ---
 
@@ -380,6 +458,15 @@ For the BST and AVL tree:
 - A validity checker such as `isValidBST()` or `isValidAVL()`
 - Compare BST and AVL heights after inserting `1..n` in sorted order
 
+For the Fenwick tree:
+
+- An O(n) build (push each slot's value into its parent)
+- `const` on `query` and `range`, plus bounds checks
+- Range update with point query (a Fenwick tree over the difference array)
+- k-th smallest element by binary descent
+- A 2D Fenwick tree
+- LeetCode 307 (Range Sum Query - Mutable) and 315 (Count of Smaller Numbers After Self)
+
 ---
 
 # 📝 Key Takeaways
@@ -391,6 +478,8 @@ For the BST and AVL tree:
 - A BST adds an ordering rule that makes search fast, but only while the tree stays balanced.
 - An AVL tree keeps a BST balanced by tracking heights and applying rotations, guaranteeing O(log n) operations.
 - Rotations change the shape of a tree without changing its in-order sequence.
+- A Fenwick tree is an implicit tree stored in an array: index arithmetic (`i & -i`) replaces pointers.
+- A Fenwick tree answers prefix sums and point updates in O(log n), between the extremes of a plain array and a prefix-sum array.
 - Binary trees provide the foundation for many advanced tree structures.
 
 ---
@@ -400,6 +489,8 @@ For the BST and AVL tree:
 ➡️ **[Binary Search Tree](BST/)**: A specialized binary tree with an ordering property.
 
 ➡️ **[AVL Tree](AVL/)**: A self-balancing binary search tree with guaranteed O(log n) operations.
+
+➡️ **[Fenwick Tree](FenwickTree/)**: A Binary Indexed Tree for prefix-sum queries and point updates in O(log n).
 
 🏠 Back to: **Data Structure Implementations**
 

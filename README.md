@@ -47,7 +47,7 @@ Implementation and practice of fundamental data structures including:
 - Stack
 - Queue
 - Deque
-- Binary Tree
+- Binary Tree (BST, AVL, Fenwick Tree)
 - Heap
 - Hash Map
 - Graph

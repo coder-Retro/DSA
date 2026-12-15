@@ -1,7 +1,7 @@
 #pragma once
 #include<vector>
 
-// Class Fenwick
+// Fenwick Class
 class Fenwick {
         int n;
         std::vector<long long> arr;
