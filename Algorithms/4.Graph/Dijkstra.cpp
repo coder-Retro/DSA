@@ -66,8 +66,8 @@ public:
     vector<int> shortestPath(int source,unordered_map<int,vector<pair<int,int>>>& graph,int n) {
         vector<int> dists(n,INT_MAX);
         priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>> pq;
-        pq.push({0,source});
         dists[source]=0;
+        pq.push({0,source});
         while(!pq.empty()) {
             auto [d,u]=pq.top();
             pq.pop();
