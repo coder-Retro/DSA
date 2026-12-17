@@ -5,9 +5,9 @@
 using namespace std;
 
 /*
-Approach: Dynamic Programming / Tabulation
-TC: O()
-SC: O()
+Approach: Dynamic Programming / Tabulation (bottom-up)
+TC: O(s * n), s and n are amount and number of coins
+SC: O(s), s = amount
 */
 
 class Solution {
