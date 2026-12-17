@@ -13,11 +13,11 @@ SC: O(n+e), n and e are nodes and edges in the graph
 */
 
 class Solution {
-    int dijkstra(vector<vector<pair<int,int>>>& g, int n, int k) {
-        vector<int> dists(n+1,INT_MAX);
-        dists[k]=0;
+    vector<int> dijkstra(const vector<vector<pair<int,int>>>& g, int source) {
+        vector<int> dists(g.size(),INT_MAX);
+        dists[source]=0;
         priority_queue<pair<int,int>,vector<pair<int,int>>,greater<pair<int,int>>> pq;
-        pq.push({0,k});
+        pq.push({0,source});
         while(!pq.empty()) {
             auto [d,u]=pq.top();
             pq.pop();
@@ -29,15 +29,16 @@ class Solution {
                 }
             }
         }
-        int maxT=0;
-        for(int i=1;i<=n;i++) maxT=max(maxT,dists[i]);
-        return maxT==INT_MAX?-1:maxT;
+        return dists;
     }
 public:
     int networkDelayTime(vector<vector<int>>& times, int n, int k) {
         vector<vector<pair<int,int>>> graph(n+1);
         for(const auto& e:times) graph[e[0]].push_back({e[1],e[2]});
-        return dijkstra(graph,n,k);
+        vector<int> dists=dijkstra(graph,k);
+        int maxT=0;
+        for(int i=1;i<=n;i++) maxT=max(maxT,dists[i]);
+        return maxT==INT_MAX?-1:maxT;
     }
 };
 
