@@ -60,6 +60,11 @@ int main() {
         {'.','.','.','4','1','9','.','.','5'},
         {'.','.','.','.','8','.','.','7','9'}
     };
+    cout<<"Solved Sudoku Board:\n";
+    for(vector<char>& v:board) {
+        for(char c:v) cout<<c<<" ";
+        cout<<'\n';
+    }
     obj.solveSudoku(board);
     cout<<"Solved Sudoku Board:\n";
     for(vector<char>& v:board) {

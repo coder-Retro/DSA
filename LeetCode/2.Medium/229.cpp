@@ -4,7 +4,7 @@
 using namespace std;
 
 /*
-Approach: Hasihing
+Approach: Hashing
 TC: O(n)
 SC: O(n)
 */

@@ -22,7 +22,7 @@ from either end. Therefore Alice has the choice to
 pick all the even piles or all the odd piles while
 giving all the other to Bob to pick, Since leetcode
 guarantees that number of piles is always even, Alice
-just need to see the total sum of even piles and total
+just needs to see the total sum of even piles and total
 sum of odd piles. Whichever one is larger, Alice picks
 that and locks Bob in the other. This is why with even
 number of piles, Alice always wins.
