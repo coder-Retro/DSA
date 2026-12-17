@@ -7,7 +7,7 @@
 using namespace std;
 
 /*
-Approach: Dijsktra's Algorithms / BFS / Priority Queue
+Approach: Dijkstra's Algorithms / Priority Queue
 TC: O(e log n), n and e are nodes and edges in the graph
 SC: O(n+e), n and e are nodes and edges in the graph
 */
