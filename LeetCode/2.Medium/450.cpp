@@ -11,7 +11,7 @@ struct TreeNode {
 /*
 Approach: Recursion / DFS
 TC: O(n)
-SC: O(n)
+SC: O(h)
 */
 
 class Solution {
