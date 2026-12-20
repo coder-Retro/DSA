@@ -15,25 +15,24 @@ SC: O(n)
 */
 
 class Solution {
-    void dfs(TreeNode*& root,int val) {
-        if(!root) return;
-        if(val<root->val) { dfs(root->left,val);  return; }
-        if(val>root->val) { dfs(root->right,val); return; }
-        if(!root->left || !root->right) {
-            TreeNode* target=root;
-            if(!root->left) root=root->right;
-            else            root=root->left;
-            delete target;
-        } else {
-            TreeNode* succ=root->right;
-            while(succ->left) succ=succ->left;
-            root->val=succ->val;
-            dfs(root->right,succ->val);
-        }
-    }
 public:
     TreeNode* deleteNode(TreeNode* root, int key) {
-        dfs(root,key);
+        if(!root) return nullptr;
+        if(key<root->val) root->left=deleteNode(root->left,key);
+        else if(key>root->val) root->right=deleteNode(root->right,key);
+        else {
+            if(!root->left || !root->right) {
+                TreeNode* target=root;
+                if(root->left) root=root->left;
+                else           root=root->right;
+                delete target;
+            } else {
+                TreeNode* succ=root->right;
+                while(succ->left) succ=succ->left;
+                root->val=succ->val;
+                root->right=deleteNode(root->right,succ->val);
+            }
+        }
         return root;
     }
 };
